@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Я люблю Аню</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b81}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,129,0.06), transparent),
+                  linear-gradient(180deg,#071021 0%, #0b1220 100%);
+      display:flex;align-items:center;justify-content:center;padding:24px;color:#e6eef8;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      padding:48px 56px;
+      border-radius:18px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      transform:translateY(0);
+      transition:transform .35s ease;
+      max-width:760px;
+      width:100%;
+    }
+    .card:hover{transform:translateY(-6px)}
+    h1{
+      margin:0 0 8px 0;
+      font-size:54px;line-height:1;letter-spacing:-0.02em;font-weight:800;
+      display:flex;align-items:center;justify-content:center;gap:18px;
+    }
+    .heart{
+      width:72px;height:72px;border-radius:18px;display:inline-grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#ffc1d0);
+      box-shadow:0 6px 30px rgba(255,107,129,0.22);
+      transform:scale(1);animation:pulse 1.4s infinite ease-in-out;
+    }
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+    p{margin:0;font-weight:300;font-size:18px;opacity:0.9}
+    .small{margin-top:14px;font-size:13px;color:rgba(230,238,248,0.7)}
+    .controls{margin-top:22px;display:flex;gap:12px;justify-content:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>
+      <span class="heart">❤️</span>
+      Я люблю Аню
+    </h1>
+    <p>Нехай це повідомлення буде простим, але щирим. 💌</p>
+    <div class="small">Порада: збережи цю сторінку як HTML і відкрий у браузері.</div>
+    <div class="controls">
+      <button class="btn" onclick="copyText()">Скопіювати текст</button>
+      <button class="btn" onclick="downloadHtml()">Завантажити HTML</button>
+    </div>
+  </main>
+
+  <script>
+    function copyText(){
+      navigator.clipboard?.writeText('Я люблю Аню')
+        .then(()=>alert('Текст скопійовано'))
+        .catch(()=>alert('Не вдалося скопіювати'));
+    }
+
+    function downloadHtml(){
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ya-lyublyu-anyu.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
